@@ -68,6 +68,14 @@ subtraction()
 multiplication()
 """
 
+
+"""
+MAZIN'S FUNCTIONS
+"""
+#main() to run the program flow 
+
+
+
 # show_menu() so the user can choose what they want to do
 
 def show_menu():
@@ -282,6 +290,246 @@ def solve_algebra():
                     print("x =", x)
     else:
         show_menu()
+
+#shape_area function to find areas for different shapes
+
+def shape_area():
+    print("1. Square")
+    print("2. Rectangle")
+    print("3. Parallelogram")
+    print("4. Rhombus")
+    print("5. Trapezoid")
+    print("6. Triangle")
+    print("7. Triangle(Heron's)")
+    print("8. Triangle(SAS)")
+    print("9. Circle")
+    print("10. Sector")
+    print("11. Segment")
+    print("12. Regular n-gon")
+    print("13. Go back to the main menu")
+    shape_option = int(input("enter your option number: "))
+    if shape_option == 1:
+        def square_area():
+            print("s^2")
+            s = float(input("enter a side's length: "))
+            if s == 0:
+                print("this not a square please try again: ")
+                square_area()
+            else:
+                print(f"the area is: {s * s}")
+                shape_area()
+        square_area()
+
+    elif shape_option == 2:
+        def rectangle_area():
+            print("l * w")
+            l = float(input("enter the length: "))
+            w = float(input("enter the width: "))
+            if l <= 0 or w <= 0:
+                print("this is not a rectangle please enter a correct input")
+                rectangle_area()
+            else:
+                print(f"The area of this rectangle: {l * w}")
+                shape_area()
+        rectangle_area()
+
+    elif shape_option == 3:
+        def parallelogram_area():
+            print("b * h")
+            b = int(input("enter the base: "))
+            h = int(input("enter the hight:"))
+            if b == 0 or h == 0:
+                print("this is not a parallelogram please enter the correct input")
+                parallelogram_area()
+            else:
+                print(f"the area is: {h *b}")
+                shape_area()
+        parallelogram_area()
+
+    elif shape_option == 4:
+        def rhombus_area():
+            print("1. 1/2 * d1 * d2")
+            print("2. s^2 sin theta")
+            formula = int(input("which formula do you wanna use(1 , 2): "))
+            if formula == 1:
+                d1 = float(input("enter d1: "))
+                d2 = float(input("enter d2: "))
+                if d1 == 0 or d2 == 0:
+                    print("Please enter a proper value")
+                    rhombus_area()
+                else:
+                    print(f"the area is: {d1 * d2}")
+                    shape_area()
+            elif formula == 2:
+                s = float(input("enter the side value: "))
+                theta = float(input("enter the angle between the sides: "))
+                if s == 0 or theta == 0:
+                    print("Please enter a proper value ")
+                    rhombus_area()
+                else:
+                    print(f"the area is: {s**2 * math.sin(theta)}")
+                    shape_area()
+            else:
+                print("invalid option please choose 1/2")
+                rhombus_area()
+        rhombus_area()
+
+    elif shape_option == 5:
+        def trapezium_area():
+            print("(a + b)/2 * h")
+            a = float(input("enter a: "))
+            b = float(input("enter b: "))
+            h = float(input("enter c: "))
+            if h == 0:
+                print("Please enter a valid value for h (hight can't be 0)")
+                trapezium_area()
+            else:
+                print("the area is:", float(((a + b)/2) * h))
+                shape_area()
+        trapezium_area()
+
+    elif shape_option == 6:
+        def triangle_area():
+            print("1/2 b h")
+            b = float(input("enter the base: "))
+            h = float(input("enter the hight: "))
+            if b == 0 or h == 0:
+                print("please enter a valid value (non of b or h can be 0)")
+                triangle_area()
+            else:
+                print("the area is: ", float(0.5 * b * h))
+                shape_area()
+        triangle_area()
+
+    elif shape_option == 7:
+        def triangle_H_area():
+            print("sqrt(s(s - a)(s - b)(s - c))")
+            a = int(input("enter a: "))
+            b = int(input("enter b: "))
+            c = int(input("enter c: "))
+
+            if a + b > c and a + c > b and b + c > a:
+                semi = (a + b + c) / 2
+                area = math.sqrt(semi * (semi - a) * (semi - b) * (semi - c))
+                print("area =", area)
+                shape_area()
+            else:
+                print("Not a valid triangle.")
+                triangle_H_area()
+        triangle_H_area()
+
+    elif shape_option == 8:
+        def triangle_S_area():
+            print("1/2 * a * b * sin(c)")
+            a = float(input("enter a: "))
+            b = float(input("enter b: "))
+            c = float(input("enter c: "))
+            if a == 0 or b == 0 or c == 0:
+                print("Please enter a valid value")
+                triangle_S_area()
+            else:
+                print("the area is: ", float(0.5 * a * b * math.sin(c)))
+                shape_area()
+        triangle_S_area()
+
+    elif shape_option == 9:
+        def circle_area():
+            print("pi * r^2")
+            r = float(input("enter r: "))
+            if r <= 0:
+                print("invalid value of r")
+                circle_area()
+            else:
+                print("the area of the circle is: ", float(math.pi * r**2))
+                shape_area()
+        circle_area()
+
+    elif shape_option == 10:
+        def sector_area():
+            print("1. 1/2 * r^2 * theta (rad)")
+            print("2. theta/360 * pi * r^2")
+            sector_option = int(input("please choose your option(1/2): "))
+            if sector_option == 1:
+                r = float(input("enter the value of r: "))
+                theta1 = float(input('enter the value of theta:'))
+                if r <= 0 or theta1 <= 0:
+                    print('please enter a valid value')
+                    sector_area()
+                else:
+                    print('the area is: ', float(0.5 * r**2 * theta1))
+                    shape_area()
+            elif sector_option == 2:
+                r2 = float(input('enter the value of r: '))
+                theta2 = float(input('enter the value of theta: '))
+                if r2 <= 0 or theta2 <= 0:
+                    print('Invalid values please try again')
+                    sector_area()
+                else:
+                    print('the area is: ', float((theta2/360) * math.pi * r**2))
+                    shape_area()
+            else:
+                print('Ivalid option')
+                sector_area()
+        sector_area()
+
+    elif shape_option == 11:
+        def segment_area():
+            print('1/2 * r^2 * (theta - sin (theta)')
+            r = float(input('enter the value of r: '))
+            theta = float(input('enter the value of theta: '))
+            if r <= 0 or theta <= 0:
+                print('please enter a valid value')
+                segment_area()
+            else:
+                print('the area is: ', float(0.5 * r**2(theta - math.sin(theta))))
+                shape_area()
+        solve_algebra()
+
+    elif shape_option == 12:
+        def regular_n_gon():
+            print('1. (ns^2/4*tan(pi/n))')
+            print('2. 1/2 * P * a')
+            regular_option = int(input('enter your option: '))
+            if regular_option == 1:
+                n = float(input('enter the value of  n: '))
+                s = float(input('enter the value of s: '))
+                if n <= 0 or s <= 0:
+                    print('Please enter a valid value')
+                    regular_n_gon()
+                else:
+                    print('the area is', float((n * s**2) / 4 * math.tan(math.pi * n)))
+                    shape_area()
+            elif regular_option == 2:
+                p = float(input('enter the value of P: '))
+                a = float(input('enter the value of a: '))
+                if p <= 0 or a <= 0:
+                    print('Please enter a valid value')
+                    regular_n_gon()
+                else:
+                    print('the area is: ', float(0.5 * p * a))
+                    shape_area()
+            else:
+                print('Please enter a valid option')
+                regular_n_gon()
+        regular_n_gon()
+
+    elif shape_option == 13:
+        show_menu()
+
+    else:
+        print('Invalid option please re-enter it')
+        shape_area()
+
+
+"""
+OMER'S FUNCTIONS
+"""
+
+
+
+"""
+MONZIR'S FUNCTIONS
+"""
 
 
 """THIS THE END OF THE FUNCTION SECTION OF THE PROGRAM NOW WE WILL START THE MAIN SECTION OF THE PROGRAM"""
