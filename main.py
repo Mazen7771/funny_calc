@@ -520,6 +520,45 @@ def shape_area():
         print('Invalid option please re-enter it')
         shape_area()
 
+# Create a new clip record and add it to the stored clip collection.
+def add_clip():
+    # Collect the values that will be stored in the new clip dictionary.
+    clip_id = input("enter clip id: ")
+    clip_title = input("enter clip title: ")
+    clip_path = input('enter the clip file path: ')
+    clip_info = {
+        "id": clip_id,
+        "title": clip_title,
+        "path": clip_path,
+    }
+    # to read the existing JSON data before modifying the clips collection.
+    data = load_data()
+    # Get the clips list, creating it if needed, and append the new clip record.
+    data.setdefault("clips", []).append(clip_info)
+    # Write the updated data back to the JSON file.
+    save_data(data)
+
+# update_clip
+def update_clip():
+    clip_id = input("enter the clip id to update: ")
+    data = load_data()
+# Get the clips list, using an empty list if one is not present.
+    clips = data.get("clips", [])
+ # Search the collection for a clip whose ID matches the entered ID.
+    for clip in clips:
+        if clip.get("id") == clip_id:
+            new_title = input("enter the new clip title (leave blank to keep current): ")
+            new_path = input("enter the new clip file path (leave blank to keep current): ")
+            if new_title:
+                clip["title"] = new_title
+            if new_path:
+                clip["path"] = new_path
+            save_data(data)
+            print("clip updated")
+            return
+
+    print("clip not found")
+
 
 """
 OMER'S FUNCTIONS
