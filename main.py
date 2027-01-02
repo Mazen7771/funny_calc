@@ -1,9 +1,10 @@
-import json
+import json  # Provides functions for reading JSON data and writing Python objects as JSON.
+import math
 import os
 import sys
-import math
-import pygame
-import numpy as np
+from pathlib import (
+    Path,  # Provides an object-oriented interface for working with filesystem paths.
+)
 
 ####################################################################################################################################
 
@@ -47,9 +48,10 @@ solve_algebra()
 shape_area()
 add_clip()
 update_clip()
+manager_menu()
+history_menu()
 
 Omer:
-mp3_manager()
 view_clips()
 delete_clip()
 play_random_clip()
@@ -61,7 +63,6 @@ start_session()
 add_history()
 view_history()
 clear_history()
-history_menu()
 get_number()
 addition()
 subtraction()
@@ -74,7 +75,58 @@ MAZIN'S FUNCTIONS
 """
 #main() to run the program flow 
 
+def main():
+    show_menu()
+    if menu_choice == 1:
+        calculator_menu()
+        if calc_choice == 1:
+            addition()
+        elif calc_choice == 2:
+            subtraction()
+        elif calc_choice == 3:
+            multiplication()
+        elif calc_choice == 4:
+            division()
+        elif calc_choice == 5:
+            solve_algebra()
+        elif calc_choice == 6:
+            shape_area()
+        elif calc_choice == 7:
+            show_menu()
+        else:
+            print('please choose a valid option')
+            show_menu()
+    elif menu_choice() == 2:
+        mp3_manager()
+        if manager_choice == 1:
+            view_clips()
+        elif manager_choice == 2:
+            delete_clip()
+        elif manager_choice == 3:
+            add_clip()
+        elif manager_choice == 4: 
+            update_clip()
+        elif manager_choice == 5:
+            show_menu()
+        else: 
+            print('Please enter a valid option')
+            mp3_manager()
+    elif menu_choice == 3:
+        history_menu()
+    elif menu_choice == 4:
+        toggle_mute()
+    elif menu_choice == 5:
+        print('Exiting the program...')
+        sys.exit()
+        
 
+# history_menu() so the user can choose what they want to do in the history section
+def history_menu():
+    global history_choice
+    print("1. View history")
+    print("2. Clear history")
+    print("3. Back to main menu")
+    history_choice = int(input("Enter your choice (1-3): "))
 
 # show_menu() so the user can choose what they want to do
 
@@ -100,20 +152,24 @@ def calculator_menu():
     print("7. Back to main menu")
     calc_choice = int(input("Enter your choice (1-7): "))
 
-# load_data function to load the saved data from data.json and returns empty data if the file does not exist
+# Load saved data from data.json. This is the read operation for the stored JSON data.
 
 def load_data():
+    # Check whether the JSON file exists before attempting to open it.
     if os.path.exists("data.json"):
         with open("data.json", "r", encoding="utf-8") as f:
+            # Convert the JSON text in the file into a Python dictionary.
             data = json.load(f)
     else:
+        # Start with empty history and clips lists when no saved JSON file exists.
         data = {"history": [], "clips": []}
     return data
 
-# save_data function to save the data to data.json
+# Save a Python dictionary to data.json. This writes all current JSON data to disk.
 
 def save_data(data):
     with open("data.json", "w", encoding="utf-8") as f:
+        # Convert the Python dictionary to formatted JSON text and save it.
         json.dump(data, f, indent=4)
 
 # solve_algbra() function to solve all the algebra equations by entering therequired values
@@ -291,7 +347,7 @@ def solve_algebra():
     else:
         show_menu()
 
-#shape_area function to find areas for different shapes
+# shape_area function to find areas for different shapes
 
 def shape_area():
     print("1. Square")
@@ -520,59 +576,77 @@ def shape_area():
         print('Invalid option please re-enter it')
         shape_area()
 
-# Create a new clip record and add it to the stored clip collection.
+# add_clip() function to add a new clip to the data.json file
+
 def add_clip():
     # Collect the values that will be stored in the new clip dictionary.
     clip_id = input("enter clip id: ")
     clip_title = input("enter clip title: ")
-    clip_path = input('enter the clip file path: ')
+    clip_path = input("enter the clip's full file path: ")
+    if not Path(clip_path).is_file():
+        print("File not found. Clip was not added.")
+        return
     clip_info = {
         "id": clip_id,
         "title": clip_title,
         "path": clip_path,
     }
-    # to read the existing JSON data before modifying the clips collection.
     data = load_data()
     # Get the clips list, creating it if needed, and append the new clip record.
     data.setdefault("clips", []).append(clip_info)
     # Write the updated data back to the JSON file.
     save_data(data)
 
-# update_clip
+# update_clip() function to update the clip information in the data.json file
+
 def update_clip():
+    # Ask for the ID used to find the clip that should be changed.
     clip_id = input("enter the clip id to update: ")
+    # Read the current JSON data so it can be changed in memory.
     data = load_data()
-# Get the clips list, using an empty list if one is not present.
+    # Get the clips list, using an empty list if one is not present.
     clips = data.get("clips", [])
- # Search the collection for a clip whose ID matches the entered ID.
+
+    # Search the collection for a clip whose ID matches the entered ID.
     for clip in clips:
         if clip.get("id") == clip_id:
+            # Prompt for replacement values; blank input means keep the old value.
             new_title = input("enter the new clip title (leave blank to keep current): ")
             new_path = input("enter the new clip file path (leave blank to keep current): ")
+
+            # Update only the fields that the user filled in.
             if new_title:
                 clip["title"] = new_title
             if new_path:
                 clip["path"] = new_path
+
+            # Save the modified collection back to the JSON file.
             save_data(data)
             print("clip updated")
             return
 
     print("clip not found")
 
+# mp3_manager() so the user can choose what they want to do in the mp3 manager section
 
-"""
-OMER'S FUNCTIONS
-"""
+def mp3_manager():
+    global manager_choice
+    print('1. view all clips')
+    print('2. delete a clip')
+    print('3. add a clip')
+    print('4. update a clip')
+    print('5. Back to the main menu')
+    manager_choice = int(input('Enter your option: '))
+
+"""OMER'S FUNCTIONS"""
 
 
 
-"""
-MONZIR'S FUNCTIONS
-"""
+"""MOMZIR'S FUNTIONS"""
 
 
-"""THIS THE END OF THE FUNCTION SECTION OF THE PROGRAM NOW WE WILL START THE MAIN SECTION OF THE PROGRAM"""
-
+#THIS THE END OF THE FUNCTION SECTION OF THE PROGRAM NOW WE WILL START THE MAIN SECTION OF THE PROGRAM"""
 """MAIN SECTION OF THE PROGRAM"""
+
 
 
