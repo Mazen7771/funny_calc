@@ -1,9 +1,9 @@
-import json  # Provides functions for reading JSON data and writing Python objects as JSON.
+import json  
 import math
 import os
 import sys
 from pathlib import (
-    Path,  # Provides an object-oriented interface for working with filesystem paths.
+    Path,  
 )
 
 ####################################################################################################################################
@@ -155,13 +155,11 @@ def calculator_menu():
 # Load saved data from data.json. This is the read operation for the stored JSON data.
 
 def load_data():
-    # Check whether the JSON file exists before attempting to open it.
     if os.path.exists("data.json"):
         with open("data.json", "r", encoding="utf-8") as f:
             # Convert the JSON text in the file into a Python dictionary.
             data = json.load(f)
     else:
-        # Start with empty history and clips lists when no saved JSON file exists.
         data = {"history": [], "clips": []}
     return data
 
